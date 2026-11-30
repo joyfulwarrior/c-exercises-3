@@ -1,15 +1,18 @@
 #include <stdio.h>
 #include <limits.h>
+#include <stdbool.h>
 
 void CountCompare(void);
 void NumbersSentinel(void);
+void NestedLoopTriangle(void);
 void StopOnThreeRules(void);
 void DiceSimulator(void);
 
 int main(void) {
-    CountCompare();
-    NumbersSentinel();
-    StopOnThreeRules();
+    //CountCompare();
+    //NumbersSentinel();
+    NestedLoopTriangle();
+    //StopOnThreeRules();
     DiceSimulator();
 
     return 0;
@@ -63,5 +66,44 @@ void NumbersSentinel(void) {
     else printf("No data\n");
 }
 
-void StopOnThreeRules(void){}
+void NestedLoopTriangle(void) {}
+
+void StopOnThreeRules(void) {
+    int sum = 0, neg_count = 0;
+    int num = 0, prev = 0;
+    bool has_prev = false;
+
+    while (true) {
+        printf("Enter a number: ");
+
+        if (scanf("%d", &num) != 1) {
+            puts("Incorrect input");
+            break;
+        }
+
+        sum += num;
+
+        if (num < 0)
+            neg_count++;
+
+        if (sum > 100) {
+            puts("Stopped due to sum > 100");
+            break;
+        }
+
+        if (neg_count == 6) {
+            puts("Stopped due to 6 negative values");
+            break;
+        }
+
+        if (has_prev && num == prev) {
+            puts("Stopped due to consecutive equal values");
+            break;
+        }
+
+        prev = num;
+        has_prev = true;
+    }
+}
+
 void DiceSimulator(void){}
